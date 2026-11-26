@@ -1,26 +1,49 @@
 import { createGlobalStyle } from "styled-components";
 
-
-
-
 const GlobalStyle = createGlobalStyle`
-
-*,*::before,*::after,h1,h2,h3,h4,h5,h6{
+  *, *::before, *::after {
     margin: 0;
     padding: 0;
-}
-h1,h2,h3,h4,h5,h6{
-    display: inline-block;
-}
+    box-sizing: border-box;
+  }
 
+  html {
+    scroll-behavior: smooth;
+  }
 
-body{
+  body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    font-family: 'Source Sans Pro',sans-serif;
-}
+    font-family: ${(p) => p.theme.fontBody};
+    color: ${(p) => p.theme.ink};
+    background: ${(p) => p.theme.body};
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-`
+  ::selection {
+    background: ${(p) => p.theme.accentSoft};
+    color: ${(p) => p.theme.ink};
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  ul {
+    list-style: none;
+  }
+`;
 
 export default GlobalStyle;

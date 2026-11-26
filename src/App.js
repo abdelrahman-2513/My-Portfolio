@@ -1,54 +1,37 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import React from "react";
 import { ThemeProvider } from "styled-components";
-import { lightTheme } from "./components/Themes";
-import { AnimatePresence } from "framer-motion";
 import GlobalStyle from "./globalStyles";
-
-//Components
-import Main from "./components/Main";
-import AboutPage from "./components/AboutPage";
-import BlogPage from "./components/BlogPage";
-import WorkPage from "./components/WorkPage";
-import MySkillsPage from "./components/MySkillsPage";
-import SoundBar from "./subComponents/SoundBar";
-import CompanyPage from "./components/CompaniesPage";
-import FeedbackPage from "./components/feedback";
+import { theme } from "./components/Themes";
+import Atmosphere from "./components/Atmosphere";
+import Navbar from "./components/Navbar";
+import ScrollProgress from "./components/ScrollProgress";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import Testimonials from "./components/Testimonials";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 function App() {
-  const location = useLocation();
   return (
-    <>
+    <ThemeProvider theme={theme}>
       <GlobalStyle />
-
-      <ThemeProvider theme={lightTheme}>
-        <SoundBar />
-
-        {/* For framer-motion animation on page change! */}
-        {/* Changed prop from exitBefore to mode */}
-        <AnimatePresence mode='wait'>
-          {/* Changed Switch to Routes */}
-
-          <Routes key={location.pathname} location={location} >
-            {/* Changed component to element */}
-
-            <Route path="/" element={<Main />} />
-
-            <Route path="/about" element={<AboutPage />} />
-
-            <Route path="/blog" element={<BlogPage />} />
-
-            <Route path="/work" element={<WorkPage />} />
-            <Route path="/companies" element={<CompanyPage />} />
-            <Route path="/feedbacks" element={<FeedbackPage />} />
-
-            <Route path="/skills" element={<MySkillsPage />} />
-            {/* Below is to catch all the other routes and send the user to main component,
-you can add custom 404 component or message instead of Main component*/}
-            <Route path="*" element={<Main />} />
-          </Routes>
-        </AnimatePresence>
-      </ThemeProvider>
-    </>
+      <Atmosphere />
+      <ScrollProgress />
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+    </ThemeProvider>
   );
 }
 
